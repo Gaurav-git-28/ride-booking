@@ -68,7 +68,8 @@ export default function Drive() {
   const toggleOnline = () =>
     run(async () => {
       const isOnline = !driver.isOnline
-      const coordinates = isOnline ? (demo ? position : await getGpsPosition()) : undefined
+      let coordinates
+      if (isOnline) coordinates = demo ? position : await getGpsPosition()
       const res = await api.patch('/driver/status', { isOnline, coordinates })
       if (coordinates) jumpTo(coordinates)
       setUser({ ...user, driver: res.data.driver })

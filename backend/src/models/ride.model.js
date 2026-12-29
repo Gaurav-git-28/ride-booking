@@ -40,8 +40,8 @@ const rideSchema = new mongoose.Schema(
   { timestamps: true },
 )
 
-// A rider or driver can only be in one unfinished ride. Doing it in the index
-// means two requests arriving together can't both get through.
+// Only one unfinished ride per rider and per driver. It's an index because
+// checking in code lets two requests at the same time through.
 rideSchema.index(
   { rider: 1 },
   { name: 'one_active_per_rider', unique: true, partialFilterExpression: { active: true } },

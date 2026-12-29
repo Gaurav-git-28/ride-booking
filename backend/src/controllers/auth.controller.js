@@ -32,7 +32,7 @@ const findDriver = (user) => (user.role === 'driver' ? driverModel.findOne({ use
 export async function register(req, res) {
   const { name, email, phone, password, role, vehicleType, vehicleNumber } = req.body ?? {}
 
-  // Never take the role straight from the body, or anyone could sign up as admin.
+  // don't trust role from the body, someone could send "admin"
   const user = new userModel({
     name,
     email,

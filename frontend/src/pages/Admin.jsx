@@ -3,6 +3,11 @@ import Pager from '../components/Pager'
 import api, { errorText } from '../lib/api'
 import { dateTime, rupees, statusNames, vehicleNames } from '../lib/format'
 
+function driverStatus(driver) {
+  if (!driver.isVerified) return 'Not verified'
+  return driver.isOnline ? 'Online' : 'Offline'
+}
+
 export default function Admin() {
   const [summary, setSummary] = useState(null)
   const [drivers, setDrivers] = useState([])
@@ -117,7 +122,7 @@ export default function Admin() {
                   {vehicleNames[driver.vehicleType]} <span className="plate">{driver.vehicleNumber}</span>
                 </td>
                 <td>{driver.rating ?? 'None yet'}</td>
-                <td>{!driver.isVerified ? 'Not verified' : driver.isOnline ? 'Online' : 'Offline'}</td>
+                <td>{driverStatus(driver)}</td>
                 <td className="num">
                   <button
                     type="button"

@@ -5,7 +5,7 @@ const GPS_EVERY_MS = 3000
 const DEMO_EVERY_MS = 1000
 const DEMO_STEPS = 40
 
-// Follows the phone's GPS, or drives the car along the route by itself in demo mode.
+// Uses real GPS, or moves the car along the route in demo mode
 export function useDriverPosition({ enabled, demo, ride, start, onMove }) {
   const [position, setPosition] = useState(start)
   const [error, setError] = useState('')

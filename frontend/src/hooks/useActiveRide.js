@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import api from '../lib/api'
 
-// Keeps the current ride in sync. `handlers` adds listeners for other socket events.
+// Loads the current ride and listens for updates. Pass handlers for any other socket events.
 export function useActiveRide(handlers = {}) {
   const [ride, setRide] = useState(null)
   const [driverAt, setDriverAt] = useState(null)
@@ -22,7 +22,7 @@ export function useActiveRide(handlers = {}) {
     const load = async () => {
       try {
         const res = await api.get('/rides/active')
-        // A ride that ended while we were offline stays on screen until it's dismissed.
+        // keep showing a finished ride until the user closes it
         setRide((current) => res.data.ride ?? (current?.active ? null : current))
       } finally {
         setLoading(false)

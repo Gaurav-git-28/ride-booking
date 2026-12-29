@@ -54,7 +54,7 @@ export async function acceptRide(req, res) {
     throw new HttpError(403, 'Go online to accept rides')
   }
 
-  // Matching on REQUESTED in the update itself means only the first driver gets it.
+  // status is part of the query so only the first driver gets the ride
   const ride = await rideModel.findOneAndUpdate(
     { _id: req.params.rideId, status: 'REQUESTED', vehicleType: driver.vehicleType },
     { status: 'ACCEPTED', driver: req.user.id, acceptedAt: new Date() },

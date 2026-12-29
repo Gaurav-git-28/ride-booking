@@ -42,7 +42,7 @@ export async function createRide(req, res) {
   const { vehicleType } = req.body
   if (!Object.hasOwn(VEHICLES, vehicleType)) throw new HttpError(400, 'Choose a vehicle')
 
-  // The fare is worked out again here, whatever the client was shown or sends.
+  // calculate the fare again, don't use anything the client sent
   const { path, ...trip } = await getRoute(pickup.coordinates, drop.coordinates)
   const ride = await rideModel.create({
     rider: req.user.id,
